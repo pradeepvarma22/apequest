@@ -16,9 +16,9 @@ public class AppConfig {
 
 	private String host = "cluster0.ig5kdkv.mongodb.net";
 
-	private String username = "xxxxxxxxxxxxxxxxxxxx";
+	private String username = "pradeepvarma22";
 
-	private String password = "xxxxxxxxxxxxxxxxxxx";
+	private String password = "pradeepvarma22";
 
 	@Bean
 	public MongoClient mongoClient() {
