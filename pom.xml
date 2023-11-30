@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>club</groupId>
 	<artifactId>apequest</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1</version>
 	<name>apequest</name>
 	<description>apequest</description>
 	<properties>
@@ -45,10 +45,28 @@
 
 	<build>
 		<plugins>
+			
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+			<plugin>
+			    <groupId>org.apache.maven.plugins</groupId>
+			    <artifactId>maven-compiler-plugin</artifactId>
+			    <configuration>
+			        <source>17</source>
+			        <target>17</target>
+			    </configuration>
+			</plugin>
+			<plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <configuration>
+                <mainClass>club.apequest.ApequestApplication</mainClass>
+                <layout>JAR</layout>
+            </configuration>
+        </plugin>
+
 		</plugins>
 	</build>
 
