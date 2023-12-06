@@ -8,18 +8,9 @@ import org.springframework.web.bind.annotation.RestController;
 @SpringBootApplication
 public class ApequestApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ApequestApplication.class, args);
+    public static void main(String[] args) {
+        SpringApplication.run(ApequestApplication.class, args);
 
-	}
+    }
 
-}
-
-@RestController
-class TestController {
-
-	@GetMapping("/test")
-	public String test() {
-		return "test";
-	}
 }

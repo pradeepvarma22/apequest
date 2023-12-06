@@ -9,15 +9,15 @@ import club.apequest.services.PoolInfoService;
 @Component
 public class StartupRunner implements CommandLineRunner {
 
-	private final PoolInfoService poolInfoService;
+    private final PoolInfoService poolInfoService;
 
-	@Autowired
-	public StartupRunner(PoolInfoService poolInfoService) {
-		this.poolInfoService = poolInfoService;
-	}
+    @Autowired
+    public StartupRunner(PoolInfoService poolInfoService) {
+        this.poolInfoService = poolInfoService;
+    }
 
-	@Override
-	public void run(String... args) throws Exception {
-		poolInfoService.fetchConnectionPoolStats();
-	}
+    @Override
+    public void run(String... args) throws Exception {
+        poolInfoService.fetchConnectionPoolStats();
+    }
 }
