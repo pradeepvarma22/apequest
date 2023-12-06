@@ -5,7 +5,7 @@ import club.apequest.utils.QuizStatus;
 import java.util.Date;
 
 public interface IQuizzBasicDetails {
-    long getGamePin();
+    Long getGamePin();
     String getQuizzTitle();
     String getCreatedBy();
     Date getCreatedAt();

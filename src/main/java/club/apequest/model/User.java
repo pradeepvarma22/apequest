@@ -29,6 +29,6 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{" + "walletAddress='" + walletAddress + '\'' + '}';
+        return "User{" + "walletAddress='" + walletAddress + '\'' + ", name='" + name + '\'' + '}';
     }
 }

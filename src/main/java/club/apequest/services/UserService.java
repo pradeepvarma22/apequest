@@ -18,6 +18,7 @@ public class UserService {
     public User createUser(UserRequest userData) {
         Optional<User> userOptional = userRepo.findById(userData.getWalletAddress());
 
+
         if (userOptional.isPresent()) {
             User existingUser = userOptional.get();
             existingUser.setName(userData.getUserName());
@@ -30,10 +31,13 @@ public class UserService {
         }
     }
 
-    public User getUserByWalletAddress(String walletAddress) {
+    public UserRequest getUserByWalletAddress(String walletAddress) {
         Optional<User> userOptional = userRepo.findById(walletAddress);
         if (userOptional.isPresent()) {
-            return userOptional.get();
+            UserRequest obj = new UserRequest();
+            obj.setUserName(userOptional.get().getName());
+            obj.setWalletAddress(userOptional.get().getWalletAddress());
+            return obj;
         } else {
             throw new NoSuchElementException("User with wallet address " + walletAddress + " not found");
         }

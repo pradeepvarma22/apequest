@@ -19,7 +19,7 @@ public class QuizService {
         this.quizRepository = quizRepository;
     }
 
-    public IQuizzBasicDetails getBasicQuizzDetails(long quizId) {
+    public IQuizzBasicDetails getBasicQuizzDetails(Long quizId) {
         return quizRepository.findByGamePin(quizId);
     }
 

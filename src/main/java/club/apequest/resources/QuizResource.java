@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/quiz")
+@RequestMapping("quiz/")
 public class QuizResource {
     private QuizService quizService;
 
@@ -24,7 +24,7 @@ public class QuizResource {
     }
 
     @GetMapping("/quiz-details/{quizId}")
-    public IQuizzBasicDetails getBasicQuizzDetails(@PathVariable long quizId) {
+    public IQuizzBasicDetails getBasicQuizzDetails(@PathVariable Long quizId) {
         return quizService.getBasicQuizzDetails(quizId);
     }
 }

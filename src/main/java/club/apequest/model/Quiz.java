@@ -14,7 +14,7 @@ import java.util.List;
 @Document(collection = "quizzes")
 public class Quiz {
     @Id
-    private long gamePin;
+    private Long gamePin;
     private int currentQuestionIndex = 1;
 
     private String quizzTitle;

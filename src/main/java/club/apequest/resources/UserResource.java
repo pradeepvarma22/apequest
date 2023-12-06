@@ -25,8 +25,9 @@ public class UserResource {
     }
 
     @GetMapping("/get-user-data")
-    public User getUserByWalletAddress(@RequestParam("walletAddress") String walletAddress) {
+    public UserRequest getUserByWalletAddress(@RequestParam("walletAddress") String walletAddress) {
+        System.out.println("getUserByWalletAddress" + walletAddress);
+        System.out.println(userService.getUserByWalletAddress(walletAddress));
         return userService.getUserByWalletAddress(walletAddress);
     }
-
 }
