@@ -16,6 +16,8 @@ public class Quiz {
     @Id
     private long gamePin;
     private int currentQuestionIndex = 1;
+
+    private String quizzTitle;
     @DBRef
     private List<Question> questions = new ArrayList<>();
     private String createdBy;
@@ -33,6 +35,14 @@ public class Quiz {
 
     public long getGamePin() {
         return gamePin;
+    }
+
+    public String getQuizzTitle() {
+        return quizzTitle;
+    }
+
+    public void setQuizzTitle(String quizzTitle) {
+        this.quizzTitle = quizzTitle;
     }
 
     public void setGamePin(long gamePin) {

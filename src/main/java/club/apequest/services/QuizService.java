@@ -1,6 +1,7 @@
 package club.apequest.services;
 
 import club.apequest.model.Quiz;
+import club.apequest.mongoprojections.IQuizzBasicDetails;
 import club.apequest.repository.QuizRepository;
 import club.apequest.utils.QuizStatus;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,10 @@ public class QuizService {
     @Autowired
     public QuizService(QuizRepository quizRepository) {
         this.quizRepository = quizRepository;
+    }
+
+    public IQuizzBasicDetails getBasicQuizzDetails(long quizId) {
+        return quizRepository.findByGamePin(quizId);
     }
 
     public boolean validateById(long quizId) {

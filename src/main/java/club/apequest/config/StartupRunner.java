@@ -48,7 +48,8 @@ public class StartupRunner implements CommandLineRunner {
         Quiz quiz = new Quiz();
 
         quiz.initialize(sequenceService);
-        quiz.setCreatedBy("Polygon Guild Event Bangalore DEC 2023");
+        quiz.setCreatedBy("Vitalik Buterin");
+        quiz.setQuizzTitle("Polygon Guild Event Bangalore DEC 2023");
         quiz.setQuestions(questions);
 
         quizRepository.save(quiz);
