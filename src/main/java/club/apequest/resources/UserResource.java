@@ -1,6 +1,7 @@
 package club.apequest.resources;
 
 import club.apequest.data.UserRequest;
+import club.apequest.model.User;
 import club.apequest.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -23,5 +24,9 @@ public class UserResource {
         return true;
     }
 
+    @GetMapping("/get-user-data")
+    public User getUserByWalletAddress(@RequestParam("walletAddress") String walletAddress) {
+        return userService.getUserByWalletAddress(walletAddress);
+    }
 
 }

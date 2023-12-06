@@ -6,6 +6,7 @@ import club.apequest.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -26,6 +27,15 @@ public class UserService {
             newUser.setWalletAddress(userData.getWalletAddress());
             newUser.setName(userData.getUserName());
             return userRepo.save(newUser);
+        }
+    }
+
+    public User getUserByWalletAddress(String walletAddress) {
+        Optional<User> userOptional = userRepo.findById(walletAddress);
+        if (userOptional.isPresent()) {
+            return userOptional.get();
+        } else {
+            throw new NoSuchElementException("User with wallet address " + walletAddress + " not found");
         }
     }
 
