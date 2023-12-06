@@ -6,22 +6,27 @@ import club.apequest.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class UserService {
 
     @Autowired
     private UserRepository userRepo;
 
-    public boolean createUser(UserRequest userData) {
+    public User createUser(UserRequest userData) {
+        Optional<User> userOptional = userRepo.findById(userData.getWalletAddress());
 
-        if (userRepo.findById(userData.getWalletAddress()) == null) {
-            User user = new User();
-            user.setWalletAddress(userData.getWalletAddress());
-            user.setName(userData.getUserName());
-            userRepo.save(user);
+        if (userOptional.isPresent()) {
+            User existingUser = userOptional.get();
+            existingUser.setName(userData.getUserName());
+            return userRepo.save(existingUser);
+        } else {
+            User newUser = new User();
+            newUser.setWalletAddress(userData.getWalletAddress());
+            newUser.setName(userData.getUserName());
+            return userRepo.save(newUser);
         }
-        return true;
     }
-
 
 }
