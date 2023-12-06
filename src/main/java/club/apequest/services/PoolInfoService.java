@@ -19,5 +19,6 @@ public class PoolInfoService {
 		Document command = new Document("connPoolStats", "1");
 		String result = mongoTemplate.executeCommand(command).toJson();
 		System.out.println("Connection Pool Stats: " + result);
+		System.out.println("-----------------------------------------");
 	}
 }

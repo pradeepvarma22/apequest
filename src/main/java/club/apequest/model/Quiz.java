@@ -4,6 +4,7 @@ import club.apequest.services.SequenceService;
 import club.apequest.utils.QuizStatus;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.ArrayList;
@@ -15,10 +16,12 @@ public class Quiz {
     @Id
     private long gamePin;
     private int currentQuestionIndex = 1;
+    @DBRef
     private List<Question> questions = new ArrayList<>();
     private String createdBy;
     @CreatedDate
     private Date createdAt;
+    @DBRef
     private List<User> participants = new ArrayList<>();
     private QuizStatus status = QuizStatus.NOT_STARTED;
 

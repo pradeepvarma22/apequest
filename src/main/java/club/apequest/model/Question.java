@@ -16,12 +16,9 @@ public class Question {
     private List<String> correctAnswers;
     private String category;
     private String explanation;
-    private String image;
+    private String imageUrl;
     private List<String> tags;
     private int timeLimitInSeconds;
-
-    @CreatedDate
-    private Date createdAt;
 
     public long getQuestionNumber() {
         return questionNumber;
@@ -71,12 +68,12 @@ public class Question {
         this.explanation = explanation;
     }
 
-    public String getImage() {
-        return image;
+    public String getImageUrl() {
+        return imageUrl;
     }
 
-    public void setImage(String image) {
-        this.image = image;
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     public List<String> getTags() {
@@ -97,6 +94,6 @@ public class Question {
 
     @Override
     public String toString() {
-        return "Question{" + "questionNumber=" + questionNumber + ", text='" + text + '\'' + ", options=" + options + ", correctAnswers=" + correctAnswers + ", category='" + category + '\'' + ", explanation='" + explanation + '\'' + ", image='" + image + '\'' + ", tags=" + tags + ", timeLimitInSeconds=" + timeLimitInSeconds + ", createdAt=" + createdAt + '}';
+        return "Question{" + "questionNumber=" + questionNumber + ", text='" + text + '\'' + ", options=" + options + ", correctAnswers=" + correctAnswers + ", category='" + category + '\'' + ", explanation='" + explanation + '\'' + ", imageUrl='" + imageUrl + '\'' + ", tags=" + tags + ", timeLimitInSeconds=" + timeLimitInSeconds + '}';
     }
 }

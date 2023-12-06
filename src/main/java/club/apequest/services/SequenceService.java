@@ -15,7 +15,7 @@ public class SequenceService {
 
     public long getNextSequence(String sequenceName) {
         Sequence sequence = sequenceRepository.findBySequenceName(sequenceName);
-        System.out.println(sequence);
+        System.out.println("Before: " + sequence);
 
         if (sequence == null) {
             sequence = new Sequence();
