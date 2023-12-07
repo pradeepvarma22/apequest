@@ -37,7 +37,7 @@ public class WebSocketController {
             waitingPageSocketData.put(message.getGamePin(), new HashSet<>());
         }
         waitingPageSocketData.get(message.getGamePin()).add(message);
-        messagingTemplate.convertAndSend("/topic/waiting-page-new-user", waitingPageSocketData);
+        messagingTemplate.convertAndSend("/topic/waiting-page-new-user", waitingPageSocketData.get(message.getGamePin()));
     }
 
     // http://localhost:8080/start-quiz/5
