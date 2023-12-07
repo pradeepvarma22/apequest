@@ -27,4 +27,5 @@ public class QuizResource {
     public IQuizzBasicDetails getBasicQuizzDetails(@PathVariable Long quizId) {
         return quizService.getBasicQuizzDetails(quizId);
     }
+
 }

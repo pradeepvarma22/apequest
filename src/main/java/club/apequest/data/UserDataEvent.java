@@ -48,5 +48,4 @@ public class UserDataEvent {
     public int hashCode() {
         return Objects.hash(userName, walletAddress, gamePin);
     }
-
 }
