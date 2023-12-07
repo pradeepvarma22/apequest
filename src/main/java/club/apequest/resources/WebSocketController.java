@@ -45,14 +45,16 @@ public class WebSocketController {
     public String startQuizz(@PathVariable Long quizId) {
         Optional<Quiz> quizOptional = quizRepo.findById(quizId);
         Quiz quiz = quizOptional.get();
-        if (quiz.getStatus() == QuizStatus.NOT_STARTED) {
-            quiz.setStatus(QuizStatus.STARTED);
-            quizRepo.save(quiz);
-            messagingTemplate.convertAndSend("/topic/start-quiz-" + quizId, "START");
-            System.out.println("Started" + quizId);
-        } else {
-            System.out.println("Already started or data not found" + quizId);
-        }
+//        if (quiz.getStatus() == QuizStatus.NOT_STARTED) {
+//        } else {
+//            System.out.println("Already started or data not found" + quizId);
+//        }
+
+        quiz.setStatus(QuizStatus.STARTED);
+        quizRepo.save(quiz);
+        messagingTemplate.convertAndSend("/topic/start-quiz-" + quizId, "START");
+        System.out.println("Started" + quizId);
+
         return "ok";
     }
 
