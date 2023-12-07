@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("quiz/")
+@RequestMapping("/quiz")
 public class QuizResource {
     private QuizService quizService;
 
@@ -19,7 +19,7 @@ public class QuizResource {
     }
 
     @GetMapping("/validate-id/{quizId}")
-    public boolean validateQuizById(@PathVariable long quizId) {
+    public boolean validateQuizById(@PathVariable Long quizId) {
         return quizService.validateById(quizId);
     }
 

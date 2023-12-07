@@ -23,7 +23,7 @@ public class QuizService {
         return quizRepository.findByGamePin(quizId);
     }
 
-    public boolean validateById(long quizId) {
+    public boolean validateById(Long quizId) {
         Optional<Quiz> quizOptional = quizRepository.findById(quizId);
         if (quizOptional.isPresent()) {
             Quiz quiz = quizOptional.get();

@@ -1,5 +1,6 @@
 package club.apequest.resources;
 
+import club.apequest.data.UserDataEvent;
 import club.apequest.data.UserName;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -12,25 +13,26 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 
 import java.io.DataInput;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Controller
 public class WebSocketController {
 
     private final SimpMessagingTemplate messagingTemplate;
 
-    List<String> userIds = new ArrayList<>();
+    HashMap<String, Set<UserDataEvent>> waitingPageSocketData = new HashMap<>();
 
     public WebSocketController(SimpMessagingTemplate messagingTemplate) {
         this.messagingTemplate = messagingTemplate;
     }
 
     @MessageMapping("/updateUserData")
-    public void handleUserDataUpdate(@Payload String message) {
-        System.out.println(message);
-        userIds.add(message);
-        messagingTemplate.convertAndSend("/topic/waiting-page-new-user", userIds);
+    public void handleUserDataUpdate(@Payload UserDataEvent message) {
+        if (!waitingPageSocketData.containsKey(message.getGamePin())) {
+            waitingPageSocketData.put(message.getGamePin(), new HashSet<>());
+        }
+        waitingPageSocketData.get(message.getGamePin()).add(message);
+        messagingTemplate.convertAndSend("/topic/waiting-page-new-user", waitingPageSocketData);
     }
 }
 
