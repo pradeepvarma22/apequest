@@ -1,22 +1,33 @@
-package club.apequest.model;
+package club.apequest.data;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.List;
 
-@Document(collection = "questions")
+//POJO
 public class Question {
-    @Id
     private long questionNumber;
     private String text;
     private List<String> options;
+    @JsonIgnore
     private List<String> correctAnswers;
     private String category;
+
+    @JsonIgnore
     private String explanation;
     private String imageUrl;
     private List<String> tags;
     private int timeLimitInSeconds;
+
+    public boolean isLastQuestion() {
+        return isLastQuestion;
+    }
+
+    public void setLastQuestion(boolean lastQuestion) {
+        isLastQuestion = lastQuestion;
+    }
+
+    private  boolean isLastQuestion;
 
     public long getQuestionNumber() {
         return questionNumber;
@@ -90,8 +101,20 @@ public class Question {
         this.timeLimitInSeconds = timeLimitInSeconds;
     }
 
+
     @Override
     public String toString() {
-        return "Question{" + "questionNumber=" + questionNumber + ", text='" + text + '\'' + ", options=" + options + ", correctAnswers=" + correctAnswers + ", category='" + category + '\'' + ", explanation='" + explanation + '\'' + ", imageUrl='" + imageUrl + '\'' + ", tags=" + tags + ", timeLimitInSeconds=" + timeLimitInSeconds + '}';
+        return "Question{" +
+                "questionNumber=" + questionNumber +
+                ", text='" + text + '\'' +
+                ", options=" + options +
+                ", correctAnswers=" + correctAnswers +
+                ", category='" + category + '\'' +
+                ", explanation='" + explanation + '\'' +
+                ", imageUrl='" + imageUrl + '\'' +
+                ", tags=" + tags +
+                ", timeLimitInSeconds=" + timeLimitInSeconds +
+                ", isLastQuestion=" + isLastQuestion +
+                '}';
     }
 }

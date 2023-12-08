@@ -1,6 +1,6 @@
 package club.apequest.config;
 
-import club.apequest.model.Question;
+import club.apequest.data.Question;
 import club.apequest.model.Quiz;
 import club.apequest.repository.QuestionRepository;
 import club.apequest.repository.QuizRepository;

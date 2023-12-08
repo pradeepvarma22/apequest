@@ -1,5 +1,6 @@
 package club.apequest.model;
 
+import club.apequest.data.Question;
 import club.apequest.services.SequenceService;
 import club.apequest.utils.QuizStatus;
 import org.springframework.data.annotation.CreatedDate;
@@ -18,7 +19,7 @@ public class Quiz {
     private int currentQuestionIndex = 1;
 
     private String quizzTitle;
-    @DBRef
+
     private List<Question> questions = new ArrayList<>();
     private String createdBy;
     @CreatedDate

@@ -1,9 +1,9 @@
 package club.apequest.resources;
 
 import club.apequest.data.UserDataEvent;
-import club.apequest.model.Quiz;
 import club.apequest.repository.QuizRepository;
-import club.apequest.utils.QuizStatus;
+import club.apequest.services.QuizService;
+import club.apequest.services.ScheduledTaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Optional;
 import java.util.Set;
 
 @Controller
@@ -22,6 +21,12 @@ public class WebSocketController {
 
     @Autowired
     private QuizRepository quizRepo;
+
+    @Autowired
+    private ScheduledTaskService scheduledTaskService;
+
+    @Autowired
+    private QuizService quizService;
 
     private final SimpMessagingTemplate messagingTemplate;
 
@@ -43,19 +48,14 @@ public class WebSocketController {
     // http://localhost:8080/start-quiz/5
     @GetMapping("/start-quiz/{quizId}")
     public String startQuizz(@PathVariable Long quizId) {
-        Optional<Quiz> quizOptional = quizRepo.findById(quizId);
-        Quiz quiz = quizOptional.get();
-//        if (quiz.getStatus() == QuizStatus.NOT_STARTED) {
-//        } else {
-//            System.out.println("Already started or data not found" + quizId);
-//        }
 
-        quiz.setStatus(QuizStatus.STARTED);
-        quizRepo.save(quiz);
-        messagingTemplate.convertAndSend("/topic/start-quiz-" + quizId, "START");
-        System.out.println("Started" + quizId);
-
-        return "ok";
+        if (quizService.startQuizAllowed(quizId)) {
+            messagingTemplate.convertAndSend("/topic/start-quiz-" + quizId, "START");
+            scheduledTaskService.startQuiz(quizId);
+            System.out.println("Started" + quizId);
+            return "true";
+        }
+        return "false";
     }
 
 }
