@@ -3,10 +3,8 @@ package club.apequest.resources;
 import club.apequest.mongoprojections.IQuizzBasicDetails;
 import club.apequest.services.QuizService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/quiz")
@@ -23,8 +21,16 @@ public class QuizResource {
         return quizService.validateById(quizId);
     }
 
+    @PostMapping("/user/answers/save-validate")
+    public ResponseEntity<String> saveAnswerAndValidate() {
+        String walletAddress = "xxxxxx";
+
+        return ResponseEntity.ok().body("SAVED");
+    }
+
     @GetMapping("/quiz-details/{quizId}")
     public IQuizzBasicDetails getBasicQuizzDetails(@PathVariable Long quizId) {
+        System.out.println(quizService.getBasicQuizzDetails(quizId));
         return quizService.getBasicQuizzDetails(quizId);
     }
 }

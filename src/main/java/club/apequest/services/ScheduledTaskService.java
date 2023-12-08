@@ -66,8 +66,7 @@ public class ScheduledTaskService {
     private Question getNextQuestionForQuiz(Long quizId) {
         Quiz quiz = quizService.getQuizzDetails(quizId);
         int currentQuestionIndex = quiz.getCurrentQuestionIndex();
-        --currentQuestionIndex;
-        Question question = quiz.getQuestions().get(currentQuestionIndex);
+        Question question = quiz.getQuestions().get(currentQuestionIndex-1);
         quiz.setCurrentQuestionIndex(currentQuestionIndex + 1);
         quizService.saveQuizz(quiz);
         return question;
