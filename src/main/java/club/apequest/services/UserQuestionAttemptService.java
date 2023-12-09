@@ -26,7 +26,7 @@ public class UserQuestionAttemptService {
     }
 
     public void saveAttempt(IUserQuestionAttempt attempt) {
-        Optional<Quiz> quiz = quizRepository.findById(Long.parseLong(attempt.getQuestionId()));
+        Optional<Quiz> quiz = quizRepository.findById(attempt.getQuizzId());
         Question searchQuestion = quiz.get().getQuestions().stream()
                 .filter(question -> String.valueOf(question.getQuestionNumber()).equals(attempt.getQuestionId()))
                 .findFirst()
@@ -38,6 +38,8 @@ public class UserQuestionAttemptService {
         usq.setAttemptedOption(attempt.getAnswer());
         usq.setUserId(attempt.getWalletAddress());
         usq.setId(UUID.randomUUID().toString());
+        usq.setUserName(attempt.getUserName());
+        usq.setQuizId(attempt.getQuizzId());
 
         boolean isOptionCorrect = searchQuestion.getCorrectAnswers().stream()
                 .anyMatch(correctAnswer -> correctAnswer.equalsIgnoreCase(attempt.getAnswer()));

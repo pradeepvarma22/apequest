@@ -2,6 +2,7 @@ package club.apequest.resources;
 
 import club.apequest.data.UserRequest;
 import club.apequest.model.User;
+import club.apequest.repository.UserQuestionAttemptRepository;
 import club.apequest.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 public class UserResource {
 
     private final UserService userService;
+
 
     @Autowired
     public UserResource(UserService userService) {

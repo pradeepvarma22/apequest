@@ -3,15 +3,18 @@ package club.apequest.data;
 public class IUserQuestionAttempt {
     private String walletAddress;
     private String answer;
-    private String quizzId;
+    private Long quizzId;
     private String questionId;
 
+    private String userName;
 
-    public IUserQuestionAttempt(String walletAddress, String answer, String quizzId, String questionId) {
+
+    public IUserQuestionAttempt(String walletAddress, String answer, Long quizzId, String questionId, String userName) {
         this.walletAddress = walletAddress;
         this.answer = answer;
         this.quizzId = quizzId;
         this.questionId = questionId;
+        this.userName = userName;
     }
 
     public String getWalletAddress() {
@@ -30,11 +33,11 @@ public class IUserQuestionAttempt {
         this.answer = answer;
     }
 
-    public String getQuizzId() {
+    public Long getQuizzId() {
         return quizzId;
     }
 
-    public void setQuizzId(String quizzId) {
+    public void setQuizzId(Long quizzId) {
         this.quizzId = quizzId;
     }
 
@@ -44,6 +47,14 @@ public class IUserQuestionAttempt {
 
     public void setQuestionId(String questionId) {
         this.questionId = questionId;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
     @Override

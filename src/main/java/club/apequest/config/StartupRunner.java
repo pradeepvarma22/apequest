@@ -51,6 +51,7 @@ public class StartupRunner implements CommandLineRunner {
         quiz.setCreatedBy("Vitalik Buterin");
         quiz.setQuizzTitle("Polygon Guild Event Bangalore DEC 2023");
         quiz.setQuestions(questions);
+        quiz.setPricePool((Double) 3.0);
 
         quizRepository.save(quiz);
         System.out.println("-------------------------------------------------");

@@ -1,6 +1,7 @@
 package club.apequest.model;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "user_question_attempts")
@@ -8,8 +9,11 @@ public class UserQuestionAttempt {
 
     @Id
     private String id;
-    private String quizId;
+    private Long quizId;
+
     private String userId;
+
+    private String userName;
     private String questionId;
     private boolean attempted;
     private boolean isCorrect;
@@ -23,11 +27,11 @@ public class UserQuestionAttempt {
         this.id = id;
     }
 
-    public String getQuizId() {
+    public Long getQuizId() {
         return quizId;
     }
 
-    public void setQuizId(String quizId) {
+    public void setQuizId(Long quizId) {
         this.quizId = quizId;
     }
 
@@ -69,6 +73,14 @@ public class UserQuestionAttempt {
 
     public void setAttemptedOption(String attemptedOption) {
         this.attemptedOption = attemptedOption;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
     @Override

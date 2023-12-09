@@ -20,6 +20,8 @@ public class Quiz {
 
     private String quizzTitle;
 
+    private Double pricePool;
+
     private List<Question> questions = new ArrayList<>();
     private String createdBy;
     @CreatedDate
@@ -92,6 +94,26 @@ public class Quiz {
 
     public void setStatus(QuizStatus status) {
         this.status = status;
+    }
+
+    public void setGamePin(Long gamePin) {
+        this.gamePin = gamePin;
+    }
+
+    public Double getPricePool() {
+        return pricePool;
+    }
+
+    public void setPricePool(Double pricePool) {
+        this.pricePool = pricePool;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
     }
 
     @Override
