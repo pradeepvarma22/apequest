@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Service
 public class ScheduledTaskService {
@@ -38,9 +39,24 @@ public class ScheduledTaskService {
 
     private void scheduleQuizBroadcast(Long quizId) {
         System.out.println("scheduleQuizBroadcast " + quizId);
-        // TODO: scheduleAtFixedRate  vs scheduleWithFixedDelay
+        AtomicBoolean isFirstQuestion = new AtomicBoolean(true);
+
         ScheduledFuture<?> scheduledFuture = executor.scheduleAtFixedRate(() -> {
-            Question nextQuestion = getNextQuestionForQuiz(quizId);
+            Question nextQuestion;
+
+            if (isFirstQuestion.getAndSet(false)) {
+                // Delay for the first question (1 second)
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                nextQuestion = getNextQuestionForQuiz(quizId);
+            } else {
+                // Subsequent questions follow the 15-second interval
+                nextQuestion = getNextQuestionForQuiz(quizId);
+            }
+
             questionBroadcastService.broadcastQuestion(quizId, nextQuestion);
             System.out.println("nextQuestion " + nextQuestion);
 
@@ -48,12 +64,12 @@ public class ScheduledTaskService {
                 quizScheduledFutures.get(quizId).cancel(true);
                 return;
             }
-
-        }, 0, 15, TimeUnit.SECONDS);
+        }, 0, 15, TimeUnit.SECONDS); // Fixed interval after the first question
 
         quizScheduledFutures.put(quizId, scheduledFuture);
         System.out.println("quizScheduledFutures");
     }
+
 
     private void cancelQuizBroadcast(Long quizId) {
         ScheduledFuture<?> scheduledFuture = quizScheduledFutures.get(quizId);
@@ -66,7 +82,7 @@ public class ScheduledTaskService {
     private Question getNextQuestionForQuiz(Long quizId) {
         Quiz quiz = quizService.getQuizzDetails(quizId);
         int currentQuestionIndex = quiz.getCurrentQuestionIndex();
-        Question question = quiz.getQuestions().get(currentQuestionIndex-1);
+        Question question = quiz.getQuestions().get(currentQuestionIndex - 1);
         quiz.setCurrentQuestionIndex(currentQuestionIndex + 1);
         quizService.saveQuizz(quiz);
         return question;

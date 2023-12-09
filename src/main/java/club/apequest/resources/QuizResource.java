@@ -21,13 +21,6 @@ public class QuizResource {
         return quizService.validateById(quizId);
     }
 
-    @PostMapping("/user/answers/save-validate")
-    public ResponseEntity<String> saveAnswerAndValidate() {
-        String walletAddress = "xxxxxx";
-
-        return ResponseEntity.ok().body("SAVED");
-    }
-
     @GetMapping("/quiz-details/{quizId}")
     public IQuizzBasicDetails getBasicQuizzDetails(@PathVariable Long quizId) {
         System.out.println(quizService.getBasicQuizzDetails(quizId));

@@ -12,7 +12,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/apequest-ws-endpoint")
-                .setAllowedOrigins("http//apequest-app.vercel.app","https//apequest-app.vercel.app","http://localhost:3000", "https://app.apequest.club", "http://localhost:8080", "https://apequest.onrender.com")
+                .setAllowedOrigins("http//apequest-app.vercel.app", "https//apequest-app.vercel.app", "http://localhost:3000", "https://app.apequest.club", "http://localhost:8080", "https://apequest.onrender.com")
                 .withSockJS();
     }
 

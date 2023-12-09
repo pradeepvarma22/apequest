@@ -19,6 +19,8 @@ public class Question {
     private List<String> tags;
     private int timeLimitInSeconds;
 
+    private boolean isLastQuestion;
+
     public boolean isLastQuestion() {
         return isLastQuestion;
     }
@@ -27,7 +29,6 @@ public class Question {
         isLastQuestion = lastQuestion;
     }
 
-    private  boolean isLastQuestion;
 
     public long getQuestionNumber() {
         return questionNumber;
